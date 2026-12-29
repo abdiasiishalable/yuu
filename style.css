@@ -8,107 +8,218 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #0b1220;
-    color: white;
+    background: #f4f7fb;
+    color: #222;
 }
 
+/* HEADER */
 header {
-    background: #111c32;
-    padding: 20px 7%;
+    background: #101d35;
+    color: white;
+    padding: 20px 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
-header h2, span {
+header h2 {
     color: #00d4ff;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
 }
 
 nav a {
     color: white;
     text-decoration: none;
-    margin: 10px;
+    font-weight: bold;
 }
 
 nav a:hover {
     color: #00d4ff;
 }
 
-section {
-    padding: 55px 8%;
-    text-align: center;
+/* HAMBURGER */
+#menu {
+    display: none;
 }
 
-#home img {
-    width: 230px;
-    height: 180px;
-    object-fit: cover;
-    border-radius: 15px;
-}
-
-h1 {
-    font-size: 42px;
-    margin: 20px;
-}
-
-h2 {
-    color: #00d4ff;
-    margin-bottom: 20px;
-}
-
-p {
-    margin: 15px;
-    line-height: 1.7;
-}
-
-.btn, button {
-    display: inline-block;
-    background: #00bce4;
-    color: #07111f;
-    padding: 12px 22px;
-    border: none;
-    border-radius: 6px;
-    text-decoration: none;
+.hamburger {
+    display: none;
+    font-size: 30px;
     cursor: pointer;
 }
 
+/* HOME */
+#home {
+    text-align: center;
+    padding: 70px 20px;
+    background: #101d35;
+    color: white;
+}
+
+#home img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 25px;
+}
+
+#home h1 {
+    font-size: 40px;
+    margin: 15px;
+}
+
+#home span {
+    color: #00d4ff;
+}
+
+#home p {
+    margin: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: #00bce4;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+section h2 {
+    color: #101d35;
+    margin-bottom: 25px;
+}
+
+#about p {
+    line-height: 1.8;
+}
+
+/* SKILLS */
 .cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
 }
 
-.cards div {
-    background: #17243b;
-    padding: 18px;
+.card {
+    background: white;
+    width: 280px;
+    padding: 15px;
     border-radius: 12px;
+    box-shadow: 0 4px 15px #0002;
 }
 
-.cards img {
+.card img {
     width: 100%;
-    height: 150px;
+    height: 160px;
     object-fit: cover;
     border-radius: 8px;
 }
 
+.card h3 {
+    margin: 15px;
+}
+
+/* CV */
+#cv {
+    background: #e8eef7;
+    line-height: 2;
+}
+
+button {
+    background: #101d35;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* CONTACT */
+#contact {
+    line-height: 2;
+}
+
+/* FOOTER */
 footer {
-    background: #111c32;
+    background: #101d35;
+    color: white;
     text-align: center;
     padding: 20px;
 }
 
-@media(max-width: 600px) {
+/* RESPONSIVE MOBILE */
+@media (max-width: 768px) {
+
     header {
-        flex-direction: column;
-        gap: 15px;
+        padding: 18px 5%;
     }
 
-    nav a {
-        display: inline-block;
-        margin: 5px;
+    .hamburger {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #101d35;
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    #menu:checked ~ nav {
+        display: flex;
+    }
+
+    #home h1 {
+        font-size: 28px;
     }
 
     .cards {
-        grid-template-columns: 1fr;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    section {
+        padding: 45px 6%;
+    }
+}
+
+/* PRINT CV */
+@media print {
+    header, footer, #home, #about,
+    #skills, #contact, button {
+        display: none;
+    }
+
+    #cv {
+        display: block;
+        background: white;
     }
 }
